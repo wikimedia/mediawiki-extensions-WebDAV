@@ -7,11 +7,6 @@ use MediaWiki\Title\Title;
 class WebDAVUrlProvider {
 
 	/**
-	 * @var WebRequest
-	 */
-	protected $oRequest;
-
-	/**
 	 * @var string
 	 */
 	protected $sServer;
@@ -22,7 +17,7 @@ class WebDAVUrlProvider {
 	protected $sWebDAVUrlBaseUri;
 
 	/**
-	 * @var int
+	 * @var string
 	 */
 	protected $webDAVAuthType;
 
@@ -40,14 +35,12 @@ class WebDAVUrlProvider {
 	 * @param string $server
 	 * @param string $webDAVUrlBaseUri
 	 * @param string $webDAVAuthType
-	 * @param WebRequest $request
 	 * @param User $user
 	 */
-	public function __construct( $server, $webDAVUrlBaseUri, $webDAVAuthType, $request, $user ) {
+	public function __construct( $server, $webDAVUrlBaseUri, $webDAVAuthType, $user ) {
 		$this->sServer = $server;
 		$this->sWebDAVUrlBaseUri = $webDAVUrlBaseUri;
 		$this->webDAVAuthType = $webDAVAuthType;
-		$this->oRequest = $request;
 		$this->oUser = $user;
 
 		$this->services = MediaWikiServices::getInstance();

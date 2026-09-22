@@ -75,7 +75,7 @@ class WebDAVFileFile extends Sabre\DAV\File {
 	 * @return int
 	 */
 	public function getLastModified() {
-		return wfTimestamp( TS_UNIX, $this->oFile->getTimestamp() );
+		return (int)wfTimestamp( TS_UNIX, $this->oFile->getTimestamp() );
 	}
 
 	/**

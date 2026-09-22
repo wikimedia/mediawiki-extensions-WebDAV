@@ -167,7 +167,7 @@ class WebDAVTokenizer {
 
 	/**
 	 * @param int $userId
-	 * @param string $filename
+	 * @param string|false $filename
 	 */
 	protected function invalidateUserTokens( $userId, $filename = false ): void {
 		$conds = [

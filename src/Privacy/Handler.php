@@ -5,6 +5,7 @@ namespace MediaWiki\Extension\WebDAV\Privacy;
 use BlueSpice\Privacy\IPrivacyHandler;
 use Wikimedia\Rdbms\IDatabase;
 
+/** @phan-suppress-next-line PhanUndeclaredInterface */
 class Handler implements IPrivacyHandler {
 	protected IDatabase $db;
 

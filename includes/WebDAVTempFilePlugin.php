@@ -74,7 +74,7 @@ class WebDAVTempFilePlugin extends \Sabre\DAV\TemporaryFileFilterPlugin {
 		try {
 			$propPatch = $this->server->xml->expect( '{DAV:}propertyupdate', $request->getBody() );
 		} catch ( ParseException $ex ) {
-			throw new BadRequest( $ex->getMessage(), null, $ex );
+			throw new BadRequest( $ex->getMessage(), 0, $ex );
 		}
 		$newProperties = $propPatch->properties;
 

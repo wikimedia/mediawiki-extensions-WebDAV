@@ -8,7 +8,7 @@ use MediaWiki\Title\Title;
 class WebDAVPageFile extends Sabre\DAV\File {
 
 	/**
-	 * @var WebDAVNamespacesCollection
+	 * @var Sabre\DAV\Collection
 	 */
 	protected $oParent = null;
 
@@ -28,7 +28,7 @@ class WebDAVPageFile extends Sabre\DAV\File {
 	protected $user = null;
 
 	/**
-	 * @param WebDAVNamespacesCollection $parent
+	 * @param Sabre\DAV\Collection $parent
 	 * @param Title $title
 	 */
 	public function __construct( $parent, $title ) {
@@ -82,13 +82,13 @@ class WebDAVPageFile extends Sabre\DAV\File {
 	 * @return int
 	 */
 	public function getLastModified() {
-		return wfTimestamp( TS_UNIX, $this->getTitle()->getTouched() );
+		return (int)wfTimestamp( TS_UNIX, $this->getTitle()->getTouched() );
 	}
 
 	/**
 	 * This is similar to WebDAVFileFile implementation. Common base class?
 	 * @param string $name The WikiPage SUBPAGE TEXT! With '.wiki' extension
-	 * @throws Exception\Forbidden
+	 * @throws Sabre\DAV\Exception\Forbidden
 	 */
 	public function setName( $name ) {
 		// cut off '.wiki' file extension
@@ -97,6 +97,7 @@ class WebDAVPageFile extends Sabre\DAV\File {
 			$this->getTitle()->getNamespace(),
 			$trimmedName
 		);
+		// @phan-suppress-next-line PhanUndeclaredMethod
 		$result = $this->getTitle()->moveTo( $targetTitle );
 		if ( !$result === true ) {
 			$msg = 'Error moving page ' . $this->getTitle()->getPrefixedText() .

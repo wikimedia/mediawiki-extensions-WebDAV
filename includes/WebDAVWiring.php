@@ -12,7 +12,6 @@ return [
 				$config->get( 'WebDAVServer' ),
 				$config->get( 'WebDAVUrlBaseUri' ),
 				$config->get( 'WebDAVAuthType' ),
-				\RequestContext::getMain(),
 				$user
 		);
 	},

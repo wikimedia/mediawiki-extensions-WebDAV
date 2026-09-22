@@ -52,7 +52,7 @@ class WebDAVNamespacesCollection extends Sabre\DAV\Collection {
 	}
 
 	/**
-	 * @return int[]
+	 * @return array<int,string>
 	 */
 	public static function getNamespaces() {
 		$mwServices = \MediaWiki\MediaWikiServices::getInstance();
