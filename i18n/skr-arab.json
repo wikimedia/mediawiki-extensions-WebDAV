@@ -1,0 +1,15 @@
+{
+	"@metadata": {
+		"authors": [
+			"Tauqeerkhansurani"
+		]
+	},
+	"webdav-desc": "وکی مواد ظاہر کرݨ آلا WebDAV اینڈ پوائنٹ شامل کریندے",
+	"webdavmanager": "WebDAV منتظم",
+	"webdav-ns-main": "(ورقے)",
+	"webdav-default-edit-comment": "WebDAV راہیں ترمیم کیتا ڳیا",
+	"webdav-default-delete-comment": "WebDAV راہیں مٹایا ڳیا",
+	"webdav-default-move-comment": "WebDAV راہیں منتقل کیتا ڳیا",
+	"webdav-statictoken-prefs": "WebDAV جامد URL",
+	"webdav-statictoken-prefs-help": "WebDAV نیٹ ورک ڈرائیو لاوݨ کیتے اے URL ورتو"
+}
